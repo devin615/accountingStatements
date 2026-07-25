@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Statements Reference Directory</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Shell -->
+  <div class="app-container">
+
+    <!-- Mobile sidebar backdrop overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <!-- Fixed-width inner wrapper to prevent squishing during collapse transition -->
+      <div class="sidebar-inner">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i data-lucide="layout" class="logo-icon"></i>
+            <span>FinRef Hub</span>
+          </div>
+          <div class="header-toggles">
+            <button id="sidebar-toggle-sidebar" class="icon-btn" title="Toggle Sidebar">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+              <i data-lucide="sun" class="sun-icon"></i>
+              <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search accounts or terms...">
+          <button id="search-clear" class="clear-btn" style="display: none;">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-tab="dashboard" style="margin-bottom: 12px; font-weight: 700;">
+            <i data-lucide="layout-grid"></i>
+            <span>Document Directory</span>
+          </button>
+
+          <div class="nav-section">Tabular Summary</div>
+          <button class="nav-item" data-tab="tabular-summary">
+            <i data-lucide="table"></i>
+            <span>Tabular Summary</span>
+          </button>
+
+          <div class="nav-section">Income Statements</div>
+          <button class="nav-item" data-tab="income-statement">
+            <i data-lucide="line-chart"></i>
+            <span>Income Statement [Softbyte]</span>
+          </button>
+          <button class="nav-item" data-tab="pioneer-income">
+            <i data-lucide="trending-up"></i>
+            <span>Income Statement [Pioneer]</span>
+          </button>
+
+          <div class="nav-section">Owner's Equity Statements</div>
+          <button class="nav-item" data-tab="equity-statement-income">
+            <i data-lucide="user-check"></i>
+            <span>Owner's Equity [Softbyte Net Income]</span>
+          </button>
+          <button class="nav-item" data-tab="equity-statement-loss">
+            <i data-lucide="user-x"></i>
+            <span>Owner's Equity [Softbyte Net Loss]</span>
+          </button>
+          <button class="nav-item" data-tab="pioneer-equity">
+            <i data-lucide="user-plus"></i>
+            <span>Owner's Equity [Pioneer]</span>
+          </button>
+
+          <div class="nav-section">Balance Sheets</div>
+          <button class="nav-item" data-tab="pioneer-bs">
+            <i data-lucide="file-text"></i>
+            <span>Balance Sheet [Pioneer]</span>
+          </button>
+          <button class="nav-item" data-tab="franklin-bs">
+            <i data-lucide="file-spreadsheet"></i>
+            <span>Classified Balance Sheet [Franklin]</span>
+          </button>
+          <button class="nav-item" data-tab="southwest-bs">
+            <i data-lucide="plane"></i>
+            <span>Balance Sheet (partial) [Southwest]</span>
+          </button>
+          <button class="nav-item" data-tab="alphabet-bs">
+            <i data-lucide="globe"></i>
+            <span>Balance Sheet (partial) [Alphabet]</span>
+          </button>
+          <button class="nav-item" data-tab="tesla-bs">
+            <i data-lucide="zap"></i>
+            <span>Balance Sheet (partial) [Tesla]</span>
+          </button>
+          <button class="nav-item" data-tab="disney-bs">
+            <i data-lucide="palmtree"></i>
+            <span>Balance Sheet (partial) [Disney]</span>
+          </button>
+          <button class="nav-item" data-tab="nike-bs">
+            <i data-lucide="trending-up"></i>
+            <span>Balance Sheet (partial) [Nike]</span>
+          </button>
+          <button class="nav-item" data-tab="netflix-liab">
+            <i data-lucide="tv"></i>
+            <span>Balance Sheet (partial) [Netflix Liab]</span>
+          </button>
+          <button class="nav-item" data-tab="netflix-equity">
+            <i data-lucide="users"></i>
+            <span>Balance Sheet (partial) [Netflix Equity]</span>
+          </button>
+          <button class="nav-item" data-tab="softbyte-bs">
+            <i data-lucide="hard-drive"></i>
+            <span>Balance Sheet [Softbyte]</span>
+          </button>
+
+          <div class="nav-section">Statements of Cash Flows</div>
+          <button class="nav-item" data-tab="cash-flow-statement">
+            <i data-lucide="activity"></i>
+            <span>Statement of Cash Flows</span>
+          </button>
+
+          <div class="nav-section">Trial Balances</div>
+          <button class="nav-item" data-tab="pioneer-tb-regular">
+            <i data-lucide="scale-3d"></i>
+            <span>Trial Balance [Pioneer]</span>
+          </button>
+          <button class="nav-item" data-tab="snowgo-tb">
+            <i data-lucide="snowflake"></i>
+            <span>Trial Balance [SnowGo]</span>
+          </button>
+          <button class="nav-item" data-tab="pioneer-tb-adjusted">
+            <i data-lucide="check-square"></i>
+            <span>Adjusted Trial Balance [Pioneer]</span>
+          </button>
+          <button class="nav-item" data-tab="pioneer-tb">
+            <i data-lucide="scale"></i>
+            <span>Post-Closing Trial Balance</span>
+          </button>
+
+          <div class="nav-section">Tools</div>
+          <button class="nav-item" data-tab="comparison">
+            <i data-lucide="columns-2"></i>
+            <span>Classified vs Unclassified</span>
+          </button>
+          <button class="nav-item" data-tab="mapping-tool">
+            <i data-lucide="git-branch"></i>
+            <span>Trial Balance Mapping Guide</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="print-btn" class="footer-btn">
+            <i data-lucide="printer"></i>
+            <span>Print Reference Sheets</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Action Bar -->
+      <header class="top-bar">
+        <!-- Mobile hamburger menu button -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" title="Open Navigation">
+          <i data-lucide="menu"></i>
+        </button>
+        <h1 id="current-title">Document Directory</h1>
+        <div class="header-actions">
+          <span class="active-badge" id="date-badge">Statement Index</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Panel -->
+      <div class="content-body">
+        
+        <!-- Tab 1: Dashboard (Access Directory Launcher) -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="dashboard-grid">
+            
+            <!-- Tabular Summary Launcher -->
+            <div class="card link-card">
+              <h3>Tabular Summary</h3>
+              <div class="quick-links">
+                <a href="#" class="quick-link-btn" onclick="switchTab('tabular-summary')">
+                  <span class="icon"><i data-lucide="table"></i></span>
+                  <span class="text">Tabular Summary <small>Softbyte transaction summary (Illust. 1.9)</small></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Income Statements Launcher -->
+            <div class="card link-card">
+              <h3>Income Statements</h3>
+              <div class="quick-links">
+                <a href="#" class="quick-link-btn" onclick="switchTab('income-statement')">
+                  <span class="icon"><i data-lucide="line-chart"></i></span>
+                  <span class="text">Income Statement [Softbyte] <small>Net income for September (Illust. 1.11)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('pioneer-income')">
+                  <span class="icon"><i data-lucide="trending-up"></i></span>
+                  <span class="text">Income Statement [Pioneer] <small>Net income for October (Illust. 3.30)</small></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Owner's Equity Statements Launcher -->
+            <div class="card link-card">
+              <h3>Owner's Equity Statements</h3>
+              <div class="quick-links">
+                <a href="#" class="quick-link-btn" onclick="switchTab('equity-statement-income')">
+                  <span class="icon"><i data-lucide="user-check"></i></span>
+                  <span class="text">Owner's Equity [Softbyte Net Income] <small>Illust. 1.11</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('equity-statement-loss')">
+                  <span class="icon"><i data-lucide="user-x"></i></span>
+                  <span class="text">Owner's Equity [Softbyte Net Loss] <small>Capital balance adjustments</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('pioneer-equity')">
+                  <span class="icon"><i data-lucide="user-plus"></i></span>
+                  <span class="text">Owner's Equity [Pioneer] <small>Ending capital calculations (Illust. 3.30)</small></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Balance Sheets Launcher -->
+            <div class="card link-card span-all">
+              <h3>Balance Sheets</h3>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 10px;">
+                <a href="#" class="quick-link-btn" onclick="switchTab('pioneer-bs')">
+                  <span class="icon"><i data-lucide="file-text"></i></span>
+                  <span class="text">Balance Sheet [Pioneer] <small>Unclassified balance sheet format</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('franklin-bs')">
+                  <span class="icon"><i data-lucide="file-spreadsheet"></i></span>
+                  <span class="text">Classified Balance Sheet [Franklin] <small>GAAP categories (Illust. 4.17)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('softbyte-bs')">
+                  <span class="icon"><i data-lucide="hard-drive"></i></span>
+                  <span class="text">Balance Sheet [Softbyte] <small>Illust. 1.11</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('southwest-bs')">
+                  <span class="icon"><i data-lucide="plane"></i></span>
+                  <span class="text">Balance Sheet (partial) [Southwest] <small>Current assets (Illust. 4.18)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('alphabet-bs')">
+                  <span class="icon"><i data-lucide="globe"></i></span>
+                  <span class="text">Balance Sheet (partial) [Alphabet] <small>Long-term investments (Illust. 4.19)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('tesla-bs')">
+                  <span class="icon"><i data-lucide="zap"></i></span>
+                  <span class="text">Balance Sheet (partial) [Tesla] <small>PP&E section (Illust. 4.20)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('disney-bs')">
+                  <span class="icon"><i data-lucide="palmtree"></i></span>
+                  <span class="text">Balance Sheet (partial) [Disney] <small>Intangible assets & goodwill (Illust. 4.21)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('nike-bs')">
+                  <span class="icon"><i data-lucide="trending-up"></i></span>
+                  <span class="text">Balance Sheet (partial) [Nike] <small>Current liabilities (Illust. 4.22)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('netflix-liab')">
+                  <span class="icon"><i data-lucide="tv"></i></span>
+                  <span class="text">Balance Sheet (partial) [Netflix Liab] <small>Non-current liabilities (Illust. 4.23)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('netflix-equity')">
+                  <span class="icon"><i data-lucide="users"></i></span>
+                  <span class="text">Balance Sheet (partial) [Netflix Equity] <small>Stockholders' equity (Illust. 4.24)</small></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Statements of Cash Flows Launcher -->
+            <div class="card link-card">
+              <h3>Statements of Cash Flows</h3>
+              <div class="quick-links">
+                <a href="#" class="quick-link-btn" onclick="switchTab('cash-flow-statement')">
+                  <span class="icon"><i data-lucide="activity"></i></span>
+                  <span class="text">Statement of Cash Flows <small>Softbyte cash inflows & outflows (Illust. 1.11)</small></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Trial Balances Launcher -->
+            <div class="card link-card">
+              <h3>Trial Balances</h3>
+              <div class="quick-links">
+                <a href="#" class="quick-link-btn" onclick="switchTab('pioneer-tb-regular')">
+                  <span class="icon"><i data-lucide="scale-3d"></i></span>
+                  <span class="text">Trial Balance [Pioneer] <small>Unadjusted ledger totals (Illust. 2.31)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('snowgo-tb')">
+                  <span class="icon"><i data-lucide="snowflake"></i></span>
+                  <span class="text">Trial Balance [SnowGo] <small>December ledger accounts (Totals: $158k)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('pioneer-tb-adjusted')">
+                  <span class="icon"><i data-lucide="check-square"></i></span>
+                  <span class="text">Adjusted Trial Balance [Pioneer] <small>After-adjustments ledger (Illust. 3.29)</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('pioneer-tb')">
+                  <span class="icon"><i data-lucide="scale"></i></span>
+                  <span class="text">Post-Closing Trial Balance <small>Interactive Debit/Credit simulator</small></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Learning Tools Card -->
+            <div class="card link-card span-all">
+              <h3>Learning Tools</h3>
+              <div class="quick-links" style="display:flex; flex-direction:row; gap:16px; flex-wrap:wrap;">
+                <a href="#" class="quick-link-btn" onclick="switchTab('comparison')" style="flex:1; min-width:280px; background: linear-gradient(135deg, var(--bg-input) 0%, rgba(99, 102, 241, 0.05) 100%); border-color: var(--border-color-active);">
+                  <span class="icon"><i data-lucide="columns-2"></i></span>
+                  <span class="text">Classified vs Unclassified Comparison <small>Side-by-side highlights</small></span>
+                </a>
+                <a href="#" class="quick-link-btn" onclick="switchTab('mapping-tool')" style="flex:1; min-width:280px; background: linear-gradient(135deg, var(--bg-input) 0%, rgba(99, 102, 241, 0.05) 100%); border-color: var(--border-color-active);">
+                  <span class="icon"><i data-lucide="git-branch"></i></span>
+                  <span class="text">Trial Balance Mapping Guide <small>Interactive ledger flows (Illust. 3.30 & 3.31)</small></span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Tab 2: Tabular Summary (Softbyte Illust. 1.9) -->
+        <section id="tab-tabular-summary" class="tab-panel">
+          <div class="statement-container wide">
+            <div class="financial-card wide-card">
+              <div class="statement-header-block">
+                <h2>Softbyte</h2>
+                <h3>Tabular Summary</h3>
+                <h4>For the Month Ended September 30, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table tabular-summary-table">
+                  <thead>
+                    <tr class="main-group-header">
+                      <th></th>
+                      <th colspan="4" class="text-center asset-group-hdr">Assets</th>
+                      <th></th>
+                      <th class="liab-group-hdr">Liabilities</th>
+                      <th colspan="5" class="text-center equity-group-hdr">Owner's Equity</th>
+                    </tr>
+                    <tr class="subheader-columns">
+                      <th>Trans.</th>
+                      <th class="clickable-cell text-right" data-account="cash">Cash</th>
+                      <th class="clickable-cell text-right" data-account="accounts-receivable">Accounts<br>Receivable</th>
+                      <th class="clickable-cell text-right" data-account="supplies">Supplies</th>
+                      <th class="clickable-cell text-right" data-account="equipment">Equipment</th>
+                      <th class="text-center font-bold">=</th>
+                      <th class="clickable-cell text-right" data-account="accounts-payable">Accounts<br>Payable</th>
+                      <th class="clickable-cell text-right" data-account="owners-capital">Owner's<br>Capital</th>
+                      <th class="clickable-cell text-right" data-account="owners-drawings">Owner's<br>Drawings</th>
+                      <th class="clickable-cell text-right" data-account="service-revenue">Revenues</th>
+                      <th class="clickable-cell text-right" data-account="expenses">Expenses</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>(1)</td><td class="text-right text-success">+$15,000</td><td></td><td></td><td></td><td class="text-center font-bold">=</td><td></td><td class="text-right text-success">+$15,000</td><td></td><td></td><td></td><td>Initial invest.</td></tr>
+                    <tr><td>(2)</td><td class="text-right text-danger">-7,000</td><td></td><td></td><td class="text-right text-success">+$7,000</td><td class="text-center font-bold">=</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>(3)</td><td></td><td></td><td class="text-right text-success">+$1,600</td><td></td><td class="text-center font-bold">=</td><td class="text-right text-success">+$1,600</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>(4)</td><td class="text-right text-success">+1,200</td><td></td><td></td><td></td><td class="text-center font-bold">=</td><td></td><td></td><td></td><td class="text-right text-success">+$1,200</td><td></td><td>Service Revenue</td></tr>
+                    <tr><td>(5)</td><td></td><td></td><td></td><td></td><td class="text-center font-bold">=</td><td class="text-right text-success">+250</td><td></td><td></td><td></td><td class="text-right text-danger">-$250</td><td>Adver. Expense</td></tr>
+                    <tr><td>(6)</td><td class="text-right text-success">+1,500</td><td class="text-right text-success">+$2,000</td><td></td><td></td><td class="text-center font-bold">=</td><td></td><td></td><td></td><td class="text-right text-success">+3,500</td><td></td><td>Service Revenue</td></tr>
+                    <tr><td>(7)</td><td class="text-right text-danger">-1,700</td><td></td><td></td><td></td><td class="text-center font-bold">=</td><td></td><td></td><td></td><td></td><td class="text-right text-danger">-600<br>-900<br>-200</td><td>Rent Expense<br>Sal./Wages Exp.<br>Utilities Expense</td></tr>
+                    <tr><td>(8)</td><td class="text-right text-danger">-250</td><td></td><td></td><td></td><td class="text-center font-bold">=</td><td class="text-right text-danger">-250</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>(9)</td><td class="text-right text-success">+600</td><td class="text-right text-danger">-600</td><td></td><td></td><td class="text-center font-bold">=</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>(10)</td><td class="text-right text-danger">-1,300</td><td></td><td></td><td></td><td class="text-center font-bold">=</td><td></td><td></td><td class="text-right text-danger">-$1,300</td><td></td><td></td><td>Drawings</td></tr>
+                    
+                    <!-- Ending Balances -->
+                    <tr class="total-row font-bold">
+                      <td>Balances</td>
+                      <td class="text-right underline-single">$8,050</td>
+                      <td class="text-right underline-single">$1,400</td>
+                      <td class="text-right underline-single">$1,600</td>
+                      <td class="text-right underline-single">$7,000</td>
+                      <td class="text-center font-bold">=</td>
+                      <td class="text-right underline-single">$1,600</td>
+                      <td class="text-right underline-single">$15,000</td>
+                      <td class="text-right underline-single">-$1,300</td>
+                      <td class="text-right underline-single">$4,700</td>
+                      <td class="text-right underline-single">-$1,950</td>
+                      <td></td>
+                    </tr>
+                    <!-- Accounting Equation Verification -->
+                    <tr class="equation-verify-row">
+                      <td></td>
+                      <td colspan="4" class="text-center text-success font-bold underline-double">$18,050</td>
+                      <td class="text-center font-bold">=</td>
+                      <td colspan="5" class="text-center text-success font-bold underline-double">$18,050</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Softbyte Income Statement -->
+        <section id="tab-income-statement" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Softbyte</h2>
+                <h3>Income Statement</h3>
+                <h4>For the Month Ended September 30, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <tbody>
+                    <tr class="header-row"><td colspan="3">Revenues</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-revenue">
+                      <td class="indent-1">Service revenue</td>
+                      <td></td>
+                      <td class="text-right">$4,700</td>
+                    </tr>
+                    <tr class="header-row"><td colspan="3">Expenses</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-salaries-expense">
+                      <td class="indent-1">Salaries and wages expense</td>
+                      <td class="text-right">$900</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-rent-expense">
+                      <td class="indent-1">Rent expense</td>
+                      <td class="text-right">600</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-advertising-expense">
+                      <td class="indent-1">Advertising expense</td>
+                      <td class="text-right">250</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-utilities-expense">
+                      <td class="indent-1">Utilities expense</td>
+                      <td class="text-right underline-single">200</td>
+                      <td></td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td class="indent-2">Total expenses</td>
+                      <td></td>
+                      <td class="text-right underline-single">1,950</td>
+                    </tr>
+                    <tr class="total-row clickable-row" data-account="softbyte-net-income">
+                      <td class="indent-0">Net income</td>
+                      <td></td>
+                      <td class="text-right underline-double">$2,750</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Pioneer Income Statement -->
+        <section id="tab-pioneer-income" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Pioneer Advertising</h2>
+                <h3>Income Statement</h3>
+                <h4>For the Month Ended October 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <tbody>
+                    <tr class="header-row"><td colspan="3">Revenues</td></tr>
+                    <tr class="clickable-row" data-account="service-revenue">
+                      <td class="indent-1">Service revenue</td>
+                      <td></td>
+                      <td class="text-right">$10,600</td>
+                    </tr>
+                    <tr class="header-row"><td colspan="3">Expenses</td></tr>
+                    <tr class="clickable-row" data-account="salaries-wages-expense">
+                      <td class="indent-1">Salaries and wages expense</td>
+                      <td class="text-right">$5,200</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="supplies-expense">
+                      <td class="indent-1">Supplies expense</td>
+                      <td class="text-right">1,500</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="rent-expense">
+                      <td class="indent-1">Rent expense</td>
+                      <td class="text-right">900</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="insurance-expense">
+                      <td class="indent-1">Insurance expense</td>
+                      <td class="text-right">50</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="interest-expense">
+                      <td class="indent-1">Interest expense</td>
+                      <td class="text-right">50</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="depreciation-expense">
+                      <td class="indent-1">Depreciation expense</td>
+                      <td class="text-right underline-single">40</td>
+                      <td></td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td class="indent-2">Total expenses</td>
+                      <td></td>
+                      <td class="text-right underline-single">7,740</td>
+                    </tr>
+                    <tr class="total-row clickable-row" data-account="pioneer-net-income">
+                      <td class="indent-0">Net income</td>
+                      <td></td>
+                      <td class="text-right underline-double">$2,860</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 5: Softbyte Owner's Equity (Net Income) -->
+        <section id="tab-equity-statement-income" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Softbyte</h2>
+                <h3>Owner's Equity Statement</h3>
+                <h4>For the Month Ended September 30, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <tbody>
+                    <tr class="clickable-row" data-account="softbyte-capital-beg">
+                      <td class="indent-0">Owner's capital, September 1</td>
+                      <td></td>
+                      <td class="text-right">$-0-</td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-investments">
+                      <td class="indent-0">Add: Investments</td>
+                      <td class="text-right">$15,000</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-net-income">
+                      <td class="indent-1">Net income</td>
+                      <td class="text-right underline-single">2,750</td>
+                      <td class="text-right underline-single">17,750</td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td></td>
+                      <td></td>
+                      <td class="text-right">17,750</td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-drawings">
+                      <td class="indent-0">Less: Drawings</td>
+                      <td></td>
+                      <td class="text-right underline-single">1,300</td>
+                    </tr>
+                    <tr class="total-row clickable-row" data-account="softbyte-capital-end">
+                      <td class="indent-0">Owner's capital, September 30</td>
+                      <td></td>
+                      <td class="text-right underline-double">$16,450</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 6: Softbyte Owner's Equity (Net Loss) -->
+        <section id="tab-equity-statement-loss" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Softbyte</h2>
+                <h3>Owner's Equity Statement</h3>
+                <h4>For the Month Ended September 30, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <tbody>
+                    <tr class="clickable-row" data-account="softbyte-capital-beg">
+                      <td class="indent-0">Owner's capital, September 1</td>
+                      <td></td>
+                      <td class="text-right">$-0-</td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-investments">
+                      <td class="indent-0">Add: Investments</td>
+                      <td></td>
+                      <td class="text-right underline-single">15,000</td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td></td>
+                      <td></td>
+                      <td class="text-right">15,000</td>
+                    </tr>
+                    <tr class="header-row"><td colspan="3">Less: Drawings</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-drawings">
+                      <td class="indent-1">Drawings</td>
+                      <td class="text-right">$1,300</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-net-loss">
+                      <td class="indent-1">Net loss</td>
+                      <td class="text-right underline-single">10,000</td>
+                      <td class="text-right underline-single">11,300</td>
+                    </tr>
+                    <tr class="total-row clickable-row" data-account="softbyte-capital-end-loss">
+                      <td class="indent-0">Owner's capital, September 30</td>
+                      <td></td>
+                      <td class="text-right underline-double">$3,700</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 7: Pioneer Owner's Equity Statement -->
+        <section id="tab-pioneer-equity" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Pioneer Advertising</h2>
+                <h3>Owner's Equity Statement</h3>
+                <h4>For the Month Ended October 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <tbody>
+                    <tr class="clickable-row" data-account="pioneer-capital-beg">
+                      <td class="indent-0">Owner's capital, October 1</td>
+                      <td></td>
+                      <td class="text-right">$-0-</td>
+                    </tr>
+                    <tr class="clickable-row" data-account="pioneer-investments">
+                      <td class="indent-0">Add: Investments</td>
+                      <td class="text-right">$10,000</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="pioneer-net-income">
+                      <td class="indent-1">Net income</td>
+                      <td class="text-right underline-single">2,860</td>
+                      <td class="text-right underline-single">12,860</td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td></td>
+                      <td></td>
+                      <td class="text-right">12,860</td>
+                    </tr>
+                    <tr class="clickable-row" data-account="owners-drawings">
+                      <td class="indent-0">Less: Drawings</td>
+                      <td></td>
+                      <td class="text-right underline-single">500</td>
+                    </tr>
+                    <tr class="total-row clickable-row" data-account="owners-capital">
+                      <td class="indent-0">Owner's capital, October 31</td>
+                      <td></td>
+                      <td class="text-right underline-double">$12,360</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 8: Pioneer Balance Sheet -->
+        <section id="tab-pioneer-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Pioneer Advertising</h2>
+                <h3>Balance Sheet</h3>
+                <h4>October 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="3">Assets</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="cash"><td class="indent-0">Cash</td><td></td><td class="text-right">$15,200</td></tr>
+                    <tr class="clickable-row" data-account="accounts-receivable"><td class="indent-0">Accounts receivable</td><td></td><td class="text-right">200</td></tr>
+                    <tr class="clickable-row" data-account="supplies"><td class="indent-0">Supplies</td><td></td><td class="text-right">1,000</td></tr>
+                    <tr class="clickable-row" data-account="prepaid-insurance"><td class="indent-0">Prepaid insurance</td><td></td><td class="text-right">550</td></tr>
+                    <tr class="clickable-row" data-account="equipment"><td class="indent-0">Equipment</td><td class="text-right">$5,000</td><td></td></tr>
+                    <tr class="clickable-row indent-1-row" data-account="accumulated-depreciation-equipment"><td class="indent-1">Less: Accumulated depreciation—equipment</td><td class="text-right underline-single">40</td><td class="text-right">4,960</td></tr>
+                    <tr class="total-row clickable-row" data-account="total-assets"><td class="indent-2">Total assets</td><td></td><td class="text-right underline-double">$21,910</td></tr>
+                  </tbody>
+                  <thead>
+                    <tr><th colspan="3" class="section-divider-header">Liabilities and Owner's Equity</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="header-row"><td colspan="3" class="indent-0">Liabilities</td></tr>
+                    <tr class="clickable-row" data-account="notes-payable"><td class="indent-1">Notes payable</td><td class="text-right">$5,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="accounts-payable"><td class="indent-1">Accounts payable</td><td class="text-right">2,500</td><td></td></tr>
+                    <tr class="clickable-row" data-account="interest-payable"><td class="indent-1">Interest payable</td><td class="text-right">50</td><td></td></tr>
+                    <tr class="clickable-row" data-account="unearned-service-revenue"><td class="indent-1">Unearned service revenue</td><td class="text-right">800</td><td></td></tr>
+                    <tr class="clickable-row" data-account="salaries-wages-payable"><td class="indent-1">Salaries and wages payable</td><td class="text-right underline-single">1,200</td><td></td></tr>
+                    <tr class="subtotal-row clickable-row" data-account="total-liabilities"><td class="indent-2">Total liabilities</td><td></td><td class="text-right">$9,550</td></tr>
+                    <tr class="header-row"><td colspan="3" class="indent-0">Owner's equity</td></tr>
+                    <tr class="clickable-row" data-account="owners-capital"><td class="indent-1">Owner's capital</td><td></td><td class="text-right underline-single">12,360</td></tr>
+                    <tr class="total-row clickable-row" data-account="total-liabilities-equity"><td class="indent-2">Total liabilities and owner's equity</td><td></td><td class="text-right underline-double">$21,910</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 9: Franklin Company Classified Balance Sheet -->
+        <section id="tab-franklin-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Franklin Company</h2>
+                <h3>Classified Balance Sheet</h3>
+                <h4>October 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table classified-table">
+                  <thead>
+                    <tr><th colspan="4">Assets</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="header-row"><td colspan="4" class="indent-0">Current assets</td></tr>
+                    <tr class="clickable-row" data-account="franklin-cash"><td class="indent-1">Cash</td><td></td><td class="text-right">$6,600</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-debt-investments"><td class="indent-1">Debt investments</td><td></td><td class="text-right">2,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-accounts-receivable"><td class="indent-1">Accounts receivable</td><td></td><td class="text-right">7,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-notes-receivable"><td class="indent-1">Notes receivable</td><td></td><td class="text-right">1,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-inventory"><td class="indent-1">Inventory</td><td></td><td class="text-right">3,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-supplies"><td class="indent-1">Supplies</td><td></td><td class="text-right">2,100</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-prepaid-insurance"><td class="indent-1">Prepaid insurance</td><td></td><td class="text-right underline-single">400</td><td></td></tr>
+                    <tr class="subtotal-row clickable-row" data-account="franklin-total-current-assets"><td class="indent-2">Total current assets</td><td></td><td></td><td class="text-right">$22,100</td></tr>
+
+                    <tr class="header-row"><td colspan="4" class="indent-0">Long-term investments</td></tr>
+                    <tr class="clickable-row" data-account="franklin-stock-investments"><td class="indent-1">Stock investments</td><td></td><td class="text-right">$5,200</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-real-estate-investments"><td class="indent-1">Investment in real estate</td><td></td><td class="text-right underline-single">2,000</td><td class="text-right">7,200</td></tr>
+
+                    <tr class="header-row"><td colspan="4" class="indent-0">Property, plant, and equipment</td></tr>
+                    <tr class="clickable-row" data-account="franklin-land"><td class="indent-1">Land</td><td></td><td class="text-right">10,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-equipment"><td class="indent-1">Equipment</td><td class="text-right">$24,000</td><td></td><td></td></tr>
+                    <tr class="clickable-row indent-2-row" data-account="franklin-accumulated-depreciation"><td class="indent-2">Less: Accumulated depreciation—equipment</td><td class="text-right underline-single">5,000</td><td class="text-right underline-single">19,000</td><td class="text-right">29,000</td></tr>
+
+                    <tr class="header-row"><td colspan="4" class="indent-0">Intangible assets</td></tr>
+                    <tr class="clickable-row" data-account="franklin-patents"><td class="indent-1">Patents</td><td></td><td></td><td class="text-right underline-single">3,100</td></tr>
+                    <tr class="total-row clickable-row" data-account="franklin-total-assets"><td class="indent-3">Total assets</td><td></td><td></td><td class="text-right underline-double">$61,400</td></tr>
+                  </tbody>
+                  <thead>
+                    <tr><th colspan="4" class="section-divider-header">Liabilities and Owner's Equity</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="header-row"><td colspan="4" class="indent-0">Current liabilities</td></tr>
+                    <tr class="clickable-row" data-account="franklin-notes-payable-current"><td class="indent-1">Notes payable</td><td></td><td class="text-right">$11,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-accounts-payable"><td class="indent-1">Accounts payable</td><td></td><td class="text-right">2,100</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-unearned-revenue"><td class="indent-1">Unearned service revenue</td><td></td><td class="text-right">900</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-salaries-payable"><td class="indent-1">Salaries and wages payable</td><td></td><td class="text-right">1,600</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-interest-payable"><td class="indent-1">Interest payable</td><td></td><td class="text-right underline-single">450</td><td></td></tr>
+                    <tr class="subtotal-row clickable-row" data-account="franklin-total-current-liabilities"><td class="indent-2">Total current liabilities</td><td></td><td></td><td class="text-right">$16,050</td></tr>
+
+                    <tr class="header-row"><td colspan="4" class="indent-0">Long-term liabilities</td></tr>
+                    <tr class="clickable-row" data-account="franklin-mortgage-payable"><td class="indent-1">Mortgage payable</td><td></td><td class="text-right">10,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="franklin-notes-payable-long-term"><td class="indent-1">Notes payable</td><td></td><td class="text-right underline-single">1,300</td><td></td></tr>
+                    <tr class="subtotal-row clickable-row" data-account="franklin-total-long-term-liabilities"><td class="indent-2">Total long-term liabilities</td><td></td><td></td><td class="text-right underline-single">11,300</td></tr>
+                    <tr class="subtotal-row clickable-row" data-account="franklin-total-liabilities"><td class="indent-2">Total liabilities</td><td></td><td></td><td class="text-right">27,350</td></tr>
+
+                    <tr class="header-row"><td colspan="4" class="indent-0">Owner's equity</td></tr>
+                    <tr class="clickable-row" data-account="franklin-owners-capital"><td class="indent-1">Owner's capital</td><td></td><td></td><td class="text-right underline-single">34,050</td></tr>
+                    <tr class="total-row clickable-row" data-account="franklin-total-liabilities-equity"><td class="indent-3">Total liabilities and owner's equity</td><td></td><td></td><td class="text-right underline-double">$61,400</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 10: Southwest Airlines Co. -->
+        <section id="tab-southwest-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>Southwest Airlines Co.</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in millions)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="2">Current assets</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="sw-cash"><td class="indent-0">Cash and cash equivalents</td><td class="text-right">$2,548</td></tr>
+                    <tr class="clickable-row" data-account="sw-investments"><td class="indent-0">Short-term investments</td><td class="text-right">1,524</td></tr>
+                    <tr class="clickable-row" data-account="sw-receivables"><td class="indent-0">Accounts and other receivables</td><td class="text-right">1,086</td></tr>
+                    <tr class="clickable-row" data-account="sw-inventories"><td class="indent-0">Inventories of parts and supplies, at cost</td><td class="text-right">529</td></tr>
+                    <tr class="clickable-row" data-account="sw-prepaid"><td class="indent-0">Prepaid expenses and other current assets</td><td class="text-right underline-single">287</td></tr>
+                    <tr class="total-row clickable-row" data-account="sw-total-current"><td class="indent-1">Total current assets</td><td class="text-right underline-double">$5,974</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 11: Alphabet Inc. -->
+        <section id="tab-alphabet-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>Alphabet Inc.</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in millions)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="2">Long-term investments</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="alphabet-non-marketable">
+                      <td class="indent-0">Non-marketable investments</td>
+                      <td class="text-right underline-double">$13,078</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 12: Tesla Motors, Inc. -->
+        <section id="tab-tesla-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>Tesla Motors, Inc.</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in thousands)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="3">Property, plant, and equipment</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="tesla-machinery"><td class="indent-0">Machinery, equipment, vehicles and office furniture</td><td class="text-right">$6,328,966</td><td></td></tr>
+                    <tr class="clickable-row" data-account="tesla-tooling"><td class="indent-0">Tooling</td><td class="text-right">1,397,514</td><td></td></tr>
+                    <tr class="clickable-row" data-account="tesla-leasehold"><td class="indent-0">Leasehold improvements</td><td class="text-right">960,971</td><td></td></tr>
+                    <tr class="clickable-row" data-account="tesla-land-buildings"><td class="indent-0">Land and buildings</td><td class="text-right">4,047,006</td><td></td></tr>
+                    <tr class="clickable-row" data-account="tesla-computers"><td class="indent-0">Computer equipment, hardware and software</td><td class="text-right">487,421</td><td></td></tr>
+                    <tr class="clickable-row" data-account="tesla-cip"><td class="indent-0">Construction in progress</td><td class="text-right underline-single">807,297</td><td></td></tr>
+                    <tr class="subtotal-row"><td class="indent-1">Subtotal</td><td></td><td class="text-right">14,029,175</td></tr>
+                    <tr class="clickable-row" data-account="tesla-accum-dep"><td class="indent-1">Less: Accumulated depreciation</td><td></td><td class="text-right underline-single">(2,699,098)</td></tr>
+                    <tr class="total-row clickable-row" data-account="tesla-total"><td class="indent-2">Total</td><td></td><td class="text-right underline-double">$11,330,077</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 13: Disney Intangibles -->
+        <section id="tab-disney-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>The Walt Disney Company</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in millions)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="3">Intangible assets and goodwill</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="disney-character"><td class="indent-0">Character/franchise intangibles, copyrights and trademarks</td><td class="text-right">$10,577</td><td></td></tr>
+                    <tr class="clickable-row" data-account="disney-mvpd"><td class="indent-0">MVPD agreements</td><td class="text-right">9,900</td><td></td></tr>
+                    <tr class="clickable-row" data-account="disney-other"><td class="indent-0">Other amortizable intangible assets</td><td class="text-right underline-single">4,291</td><td></td></tr>
+                    <tr class="subtotal-row"><td class="indent-1">Gross amortizable assets</td><td class="text-right">24,768</td><td></td></tr>
+                    <tr class="clickable-row" data-account="disney-amortization"><td class="indent-1">Accumulated amortization</td><td class="text-right underline-single">(3,393)</td><td></td></tr>
+                    <tr class="subtotal-row"><td class="indent-2">Net amortizable intangible assets</td><td></td><td class="text-right">21,375</td></tr>
+                    <tr class="clickable-row" data-account="disney-indefinite"><td class="indent-0">Indefinite lived intangible assets</td><td></td><td class="text-right underline-single">1,840</td></tr>
+                    <tr class="subtotal-row"><td class="indent-2">Intangible assets, net</td><td></td><td class="text-right">23,215</td></tr>
+                    <tr class="clickable-row" data-account="disney-goodwill"><td class="indent-0">Goodwill</td><td></td><td class="text-right underline-single">88,293</td></tr>
+                    <tr class="total-row clickable-row" data-account="disney-total"><td class="indent-2">Total</td><td></td><td class="text-right underline-double">$111,508</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 14: Nike, Inc. -->
+        <section id="tab-nike-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>Nike, Inc.</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in millions)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="2">Current liabilities</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="nike-current-portion"><td class="indent-0">Current portion of long-term debt</td><td class="text-right">$6</td></tr>
+                    <tr class="clickable-row" data-account="nike-notes-payable"><td class="indent-0">Notes payable</td><td class="text-right">9</td></tr>
+                    <tr class="clickable-row" data-account="nike-accounts-payable"><td class="indent-0">Accounts payable</td><td class="text-right">2,612</td></tr>
+                    <tr class="clickable-row" data-account="nike-accrued"><td class="indent-0">Accrued liabilities</td><td class="text-right">5,010</td></tr>
+                    <tr class="clickable-row" data-account="nike-taxes"><td class="indent-0">Income taxes payable</td><td class="text-right underline-single">229</td></tr>
+                    <tr class="total-row clickable-row" data-account="nike-total"><td class="indent-1">Total current liabilities</td><td class="text-right underline-double">$7,866</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 15: Netflix Liabilities -->
+        <section id="tab-netflix-liab" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>Netflix, Inc.</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in thousands)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="2">Non-current liabilities</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="netflix-longterm-debt"><td class="indent-0">Long-term debt</td><td class="text-right">$10,360,058</td></tr>
+                    <tr class="clickable-row" data-account="netflix-other-liab"><td class="indent-0">Other non-current liabilities</td><td class="text-right underline-single">129,231</td></tr>
+                    <tr class="total-row clickable-row" data-account="netflix-liab-total"><td class="indent-1">Total</td><td class="text-right underline-double">$10,489,289</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 16: Netflix Equity -->
+        <section id="tab-netflix-equity" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="badge-real-world">Real World Example</div>
+              <div class="statement-header-block">
+                <h2>Netflix, Inc.</h2>
+                <h3>Balance Sheet (partial)</h3>
+                <h4>(in thousands)</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="2">Stockholders' equity</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="netflix-common-stock"><td class="indent-0">Common stock, 436,598,597 shares</td><td class="text-right">$2,793,929</td></tr>
+                    <tr class="clickable-row" data-account="netflix-retained-earnings"><td class="indent-0">Retained earnings</td><td class="text-right underline-single">4,788,228</td></tr>
+                    <tr class="total-row clickable-row" data-account="netflix-equity-total"><td class="indent-1">Total stockholders' equity</td><td class="text-right underline-double">$7,582,157</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 17: Softbyte Balance Sheet -->
+        <section id="tab-softbyte-bs" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Softbyte</h2>
+                <h3>Balance Sheet</h3>
+                <h4>September 30, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr><th colspan="2">Assets</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="cash"><td class="indent-0">Cash</td><td class="text-right">$8,050</td></tr>
+                    <tr class="clickable-row" data-account="accounts-receivable"><td class="indent-0">Accounts receivable</td><td class="text-right">1,400</td></tr>
+                    <tr class="clickable-row" data-account="supplies"><td class="indent-0">Supplies</td><td class="text-right">1,600</td></tr>
+                    <tr class="clickable-row" data-account="equipment"><td class="indent-0">Equipment</td><td class="text-right underline-single">7,000</td></tr>
+                    <tr class="total-row clickable-row" data-account="softbyte-total-assets">
+                      <td class="indent-1">Total assets</td>
+                      <td class="text-right underline-double">$18,050</td>
+                    </tr>
+                  </tbody>
+                  <thead>
+                    <tr><th colspan="2" class="section-divider-header">Liabilities and Owner's Equity</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="header-row"><td colspan="2" class="indent-0">Liabilities</td></tr>
+                    <tr class="clickable-row" data-account="accounts-payable"><td class="indent-1">Accounts payable</td><td class="text-right">$1,600</td></tr>
+                    <tr class="header-row"><td colspan="2" class="indent-0">Owner's equity</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-capital-end"><td class="indent-1">Owner's capital</td><td class="text-right underline-single">16,450</td></tr>
+                    <tr class="total-row clickable-row" data-account="softbyte-total-liabilities-equity">
+                      <td class="indent-2">Total liabilities and owner's equity</td>
+                      <td class="text-right underline-double">$18,050</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 18: Softbyte Statement of Cash Flows -->
+        <section id="tab-cash-flow-statement" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Softbyte</h2>
+                <h3>Statement of Cash Flows</h3>
+                <h4>For the Month Ended September 30, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <tbody>
+                    <tr class="header-row"><td colspan="3">Cash flows from operating activities</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-cash-receipts">
+                      <td class="indent-1">Cash receipts from revenues</td>
+                      <td class="text-right">$3,300</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-cash-payments">
+                      <td class="indent-1">Cash payments for expenses</td>
+                      <td class="text-right underline-single">(1,950)</td>
+                      <td></td>
+                    </tr>
+                    <tr class="subtotal-row clickable-row" data-account="softbyte-operating-cash">
+                      <td class="indent-2">Net cash provided by operating activities</td>
+                      <td></td>
+                      <td class="text-right">$1,350</td>
+                    </tr>
+                    <tr class="header-row"><td colspan="3">Cash flows from investing activities</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-purchase-equipment">
+                      <td class="indent-1">Purchase of equipment</td>
+                      <td></td>
+                      <td class="text-right">(7,000)</td>
+                    </tr>
+                    <tr class="header-row"><td colspan="3">Cash flows from financing activities</td></tr>
+                    <tr class="clickable-row" data-account="softbyte-investments">
+                      <td class="indent-1">Investments by owner</td>
+                      <td class="text-right">$15,000</td>
+                      <td></td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-drawings">
+                      <td class="indent-1">Drawings by owner</td>
+                      <td class="text-right underline-single">(1,300)</td>
+                      <td></td>
+                    </tr>
+                    <tr class="subtotal-row clickable-row" data-account="softbyte-financing-cash">
+                      <td class="indent-2">Net cash provided by financing activities</td>
+                      <td></td>
+                      <td class="text-right underline-single">13,700</td>
+                    </tr>
+                    <tr class="subtotal-row clickable-row" data-account="softbyte-net-increase-cash">
+                      <td class="indent-0">Net increase in cash</td>
+                      <td></td>
+                      <td class="text-right">8,050</td>
+                    </tr>
+                    <tr class="clickable-row" data-account="softbyte-cash-beg">
+                      <td class="indent-0">Cash at the beginning of the period</td>
+                      <td></td>
+                      <td class="text-right underline-single">0</td>
+                    </tr>
+                    <tr class="total-row clickable-row" data-account="softbyte-cash-end">
+                      <td class="indent-0">Cash at the end of the period</td>
+                      <td></td>
+                      <td class="text-right underline-double">$8,050</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 19: Pioneer Regular Trial Balance -->
+        <section id="tab-pioneer-tb-regular" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Pioneer Advertising</h2>
+                <h3>Trial Balance</h3>
+                <h4>October 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th class="text-right w-120">Debit</th>
+                      <th class="text-right w-120">Credit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="cash"><td>Cash</td><td class="text-right">$15,200</td><td></td></tr>
+                    <tr class="clickable-row" data-account="supplies"><td>Supplies</td><td class="text-right">2,500</td><td></td></tr>
+                    <tr class="clickable-row" data-account="prepaid-insurance"><td>Prepaid Insurance</td><td class="text-right">600</td><td></td></tr>
+                    <tr class="clickable-row" data-account="equipment"><td>Equipment</td><td class="text-right">5,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="notes-payable"><td>Notes Payable</td><td></td><td class="text-right">$5,000</td></tr>
+                    <tr class="clickable-row" data-account="accounts-payable"><td>Accounts Payable</td><td></td><td class="text-right">2,500</td></tr>
+                    <tr class="clickable-row" data-account="unearned-service-revenue"><td>Unearned Service Revenue</td><td></td><td class="text-right">1,200</td></tr>
+                    <tr class="clickable-row" data-account="owners-capital"><td>Owner's Capital</td><td></td><td class="text-right">10,000</td></tr>
+                    <tr class="clickable-row" data-account="owners-drawings"><td>Owner's Drawings</td><td class="text-right">500</td><td></td></tr>
+                    <tr class="clickable-row" data-account="service-revenue"><td>Service Revenue</td><td></td><td class="text-right">10,000</td></tr>
+                    <tr class="clickable-row" data-account="salaries-wages-expense"><td>Salaries and Wages Expense</td><td class="text-right">4,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="rent-expense"><td>Rent Expense</td><td class="text-right underline-single">900</td><td></td></tr>
+                    <tr class="total-row">
+                      <td>Totals</td>
+                      <td class="text-right underline-double">$28,700</td>
+                      <td class="text-right underline-double">$28,700</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 20: SnowGo Company Trial Balance -->
+        <section id="tab-snowgo-tb" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>SnowGo Company</h2>
+                <h3>Trial Balance</h3>
+                <h4>December 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th class="text-right w-120">Debit</th>
+                      <th class="text-right w-120">Credit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="snowgo-cash"><td>Cash</td><td class="text-right">$7,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="snowgo-ar"><td>Accounts Receivable</td><td class="text-right">4,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="snowgo-prepaid"><td>Prepaid Insurance</td><td class="text-right">6,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="snowgo-equipment"><td>Equipment</td><td class="text-right">88,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="snowgo-notes-payable"><td>Notes Payable</td><td></td><td class="text-right">$19,000</td></tr>
+                    <tr class="clickable-row" data-account="snowgo-accounts-payable"><td>Accounts Payable</td><td></td><td class="text-right">22,000</td></tr>
+                    <tr class="clickable-row" data-account="snowgo-salaries-payable"><td>Salaries and Wages Payable</td><td></td><td class="text-right">2,000</td></tr>
+                    <tr class="clickable-row" data-account="snowgo-capital"><td>Owner's Capital</td><td></td><td class="text-right">20,000</td></tr>
+                    <tr class="clickable-row" data-account="snowgo-drawings"><td>Owner's Drawings</td><td class="text-right">8,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="snowgo-revenue"><td>Service Revenue</td><td></td><td class="text-right">95,000</td></tr>
+                    <tr class="clickable-row" data-account="snowgo-utilities-expense"><td>Utilities Expense</td><td class="text-right">3,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="snowgo-salaries-expense"><td>Salaries and Wages Expense</td><td class="text-right underline-single">42,000</td><td></td></tr>
+                    <tr class="total-row">
+                      <td>Totals</td>
+                      <td class="text-right underline-double">$158,000</td>
+                      <td class="text-right underline-double">$158,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 21: Pioneer Adjusted Trial Balance -->
+        <section id="tab-pioneer-tb-adjusted" class="tab-panel">
+          <div class="statement-container">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Pioneer Advertising</h2>
+                <h3>Adjusted Trial Balance</h3>
+                <h4>October 31, 2022</h4>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table">
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th class="text-right w-120">Debit</th>
+                      <th class="text-right w-120">Credit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable-row" data-account="cash"><td>Cash</td><td class="text-right">$15,200</td><td></td></tr>
+                    <tr class="clickable-row" data-account="accounts-receivable"><td>Accounts Receivable</td><td class="text-right">200</td><td></td></tr>
+                    <tr class="clickable-row" data-account="supplies"><td>Supplies</td><td class="text-right">1,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="prepaid-insurance"><td>Prepaid Insurance</td><td class="text-right">550</td><td></td></tr>
+                    <tr class="clickable-row" data-account="equipment"><td>Equipment</td><td class="text-right">5,000</td><td></td></tr>
+                    <tr class="clickable-row" data-account="accumulated-depreciation-equipment"><td>Accumulated Depreciation—Equipment</td><td></td><td class="text-right">$40</td></tr>
+                    <tr class="clickable-row" data-account="notes-payable"><td>Notes Payable</td><td></td><td class="text-right">5,000</td></tr>
+                    <tr class="clickable-row" data-account="accounts-payable"><td>Accounts Payable</td><td></td><td class="text-right">2,500</td></tr>
+                    <tr class="clickable-row" data-account="interest-payable"><td>Interest Payable</td><td></td><td class="text-right">50</td></tr>
+                    <tr class="clickable-row" data-account="unearned-service-revenue"><td>Unearned Service Revenue</td><td></td><td class="text-right">800</td></tr>
+                    <tr class="clickable-row" data-account="salaries-wages-payable"><td>Salaries and Wages Payable</td><td></td><td class="text-right">1,200</td></tr>
+                    <tr class="clickable-row" data-account="owners-capital"><td>Owner's Capital</td><td></td><td class="text-right">10,000</td></tr>
+                    <tr class="clickable-row" data-account="owners-drawings"><td>Owner's Drawings</td><td class="text-right">500</td><td></td></tr>
+                    <tr class="clickable-row" data-account="pioneer-revenue-adjusted"><td>Service Revenue</td><td></td><td class="text-right">10,600</td></tr>
+                    <tr class="clickable-row" data-account="salaries-wages-expense"><td>Salaries and Wages Expense</td><td class="text-right">5,200</td><td></td></tr>
+                    <tr class="clickable-row" data-account="supplies-expense"><td>Supplies Expense</td><td class="text-right">1,500</td><td></td></tr>
+                    <tr class="clickable-row" data-account="rent-expense"><td>Rent Expense</td><td class="text-right">900</td><td></td></tr>
+                    <tr class="clickable-row" data-account="insurance-expense"><td>Insurance Expense</td><td class="text-right">50</td><td></td></tr>
+                    <tr class="clickable-row" data-account="interest-expense"><td>Interest Expense</td><td class="text-right">50</td><td></td></tr>
+                    <tr class="clickable-row" data-account="depreciation-expense"><td>Depreciation Expense</td><td class="text-right underline-single">40</td><td></td></tr>
+                    <tr class="total-row">
+                      <td>Totals</td>
+                      <td class="text-right underline-double">$30,190</td>
+                      <td class="text-right underline-double">$30,190</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 22: Pioneer Post-Closing Trial Balance Simulator -->
+        <section id="tab-pioneer-tb" class="tab-panel">
+          <div class="statement-container grid-split">
+            <div class="financial-card">
+              <div class="statement-header-block">
+                <h2>Pioneer Advertising</h2>
+                <h3>Post-Closing Trial Balance</h3>
+                <h4>October 31, 2022</h4>
+              </div>
+              <div id="trial-balance-alert" class="alert-box success-alert">
+                <i data-lucide="check-circle" class="alert-icon"></i>
+                <span id="trial-balance-alert-text">Ledger is balanced.</span>
+              </div>
+              <div class="statement-scroll">
+                <table class="statement-table editable-table">
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th class="text-right w-120">Debit</th>
+                      <th class="text-right w-120">Credit</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trial-balance-body">
+                    <!-- Dynamic -->
+                  </tbody>
+                  <tfoot>
+                    <tr class="total-row">
+                      <td>Total</td>
+                      <td class="text-right underline-double" id="tb-total-debit">$21,950</td>
+                      <td class="text-right underline-double" id="tb-total-credit">$21,950</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="control-row">
+                <button id="reset-tb-btn" class="action-btn secondary">
+                  <i data-lucide="rotate-ccw"></i> Reset Defaults
+                </button>
+              </div>
+            </div>
+
+            <div class="card console-card">
+              <h3>Double-Entry Analysis Console</h3>
+              <div class="meter-container">
+                <div class="meter-labels">
+                  <span>Debits: <strong id="console-debit-val">$21,950</strong></span>
+                  <span>Credits: <strong id="console-credit-val">$21,950</strong></span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill-debit" style="width: 50%;"></div>
+                  <div class="meter-fill-credit" style="width: 50%;"></div>
+                </div>
+                <div id="imbalance-bar-marker" class="meter-marker" style="display:none;"></div>
+              </div>
+              <div class="console-metrics">
+                <div class="metric">
+                  <span class="label">Difference</span>
+                  <span class="val" id="console-diff">$0</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Status</span>
+                  <span class="val badge success-badge" id="console-status">BALANCED</span>
+                </div>
+              </div>
+              <div class="console-tips-box">
+                <h4>Simulator Guide</h4>
+                <p>Modify numbers in the tables on the left to see how single-sided input changes throw the ledgers out of balance. Swapped numbers (transpositions) create imbalances divisible by 9.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 23: Comparison Mode -->
+        <section id="tab-comparison" class="tab-panel">
+          <div class="comparison-layout">
+            <div class="comparison-controls">
+              <h3>Interactive Comparison Guide</h3>
+              <p>Compare Pioneer's <strong>Unclassified Balance Sheet</strong> side-by-side with Franklin's <strong>Classified Balance Sheet</strong>. See how account categories differ in detail.</p>
+              <div class="comparison-tips">
+                <div class="tip-box info">
+                  <i data-lucide="lightbulb"></i>
+                  <span><strong>Unclassified</strong> lists all assets and liabilities without category subtotals. Perfect for small businesses.</span>
+                </div>
+                <div class="tip-box success">
+                  <i data-lucide="check-square"></i>
+                  <span><strong>Classified</strong> groups accounts to measure liquidity and solvency.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-grid">
+              <!-- Pioneer -->
+              <div class="financial-card comparison-col">
+                <div class="statement-header-block compact">
+                  <h3>Pioneer Advertising</h3>
+                  <small>Balance Sheet</small>
+                </div>
+                <div class="comp-list" id="pioneer-comp-list">
+                  <div class="comp-section-title">Assets</div>
+                  <div class="comp-item asset-item" data-map="current"><span>Cash</span><strong>$15,200</strong></div>
+                  <div class="comp-item asset-item" data-map="current"><span>Accounts receivable</span><strong>$200</strong></div>
+                  <div class="comp-item asset-item" data-map="current"><span>Supplies</span><strong>$1,000</strong></div>
+                  <div class="comp-item asset-item" data-map="current"><span>Prepaid insurance</span><strong>$550</strong></div>
+                  <div class="comp-item asset-item" data-map="ppe"><span>Equipment (Net: $4,960)</span><strong>$5,000</strong></div>
+                  <div class="comp-section-title">Liabilities & Equity</div>
+                  <div class="comp-item liability-item" data-map="current-liab"><span>Notes payable</span><strong>$5,000</strong></div>
+                  <div class="comp-item liability-item" data-map="current-liab"><span>Accounts payable</span><strong>$2,500</strong></div>
+                  <div class="comp-item liability-item" data-map="current-liab"><span>Interest payable</span><strong>$50</strong></div>
+                  <div class="comp-item liability-item" data-map="current-liab"><span>Unearned service revenue</span><strong>$800</strong></div>
+                  <div class="comp-item liability-item" data-map="current-liab"><span>Salaries & wages payable</span><strong>$1,200</strong></div>
+                  <div class="comp-item equity-item" data-map="equity"><span>Owner's capital</span><strong>$12,360</strong></div>
+                </div>
+              </div>
+
+              <!-- Franklin -->
+              <div class="financial-card comparison-col">
+                <div class="statement-header-block compact">
+                  <h3>Franklin Company</h3>
+                  <small>Classified Balance Sheet</small>
+                </div>
+                <div class="comp-list" id="franklin-comp-list">
+                  <div class="comp-section-title">Asset Classifications</div>
+                  <div class="comp-category-box asset-cat" id="cat-current">
+                    <span class="cat-title"><i data-lucide="coins"></i> Current Assets ($22,100)</span>
+                    <small>Cash, Receivables, Inventory, Prepaid Insurance</small>
+                  </div>
+                  <div class="comp-category-box asset-cat" id="cat-longterm">
+                    <span class="cat-title"><i data-lucide="trending-up"></i> Long-Term Investments ($7,200)</span>
+                    <small>Stocks, Bonds, Investment Real Estate</small>
+                  </div>
+                  <div class="comp-category-box asset-cat" id="cat-ppe">
+                    <span class="cat-title"><i data-lucide="building"></i> Property, Plant, & Equipment ($29,000)</span>
+                    <small>Land, Buildings, Equipment (Less Depreciation)</small>
+                  </div>
+                  <div class="comp-category-box asset-cat" id="cat-intangible">
+                    <span class="cat-title"><i data-lucide="award"></i> Intangible Assets ($3,100)</span>
+                    <small>Patents, Copyrights, Goodwill</small>
+                  </div>
+                  <div class="comp-section-title">Liabilities & Equity Classifications</div>
+                  <div class="comp-category-box liab-cat" id="cat-current-liab">
+                    <span class="cat-title"><i data-lucide="clock"></i> Current Liabilities ($16,050)</span>
+                    <small>Payables due within 1 year/cycle</small>
+                  </div>
+                  <div class="comp-category-box liab-cat" id="cat-longterm-liab">
+                    <span class="cat-title"><i data-lucide="shield-alert"></i> Long-Term Liabilities ($11,300)</span>
+                    <small>Mortgages, Long-term bonds or notes</small>
+                  </div>
+                  <div class="comp-category-box equity-cat" id="cat-equity">
+                    <span class="cat-title"><i data-lucide="user"></i> Owner's Equity ($34,050)</span>
+                    <small>Owner's Capital, Retained Earnings</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 24: Trial Balance Mapping Guide Tool -->
+        <section id="tab-mapping-tool" class="tab-panel">
+          <div class="comparison-layout">
+            <div class="comparison-controls">
+              <h3>Trial Balance Mapping Guide</h3>
+              <p>Hover or click on any account in the **Pioneer Adjusted Trial Balance** on the left to see how it maps and flows to the three core financial statements on the right (*Illustration 3.30 & 3.31*).</p>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:24px;">
+              <!-- Left side: Adjusted Trial Balance -->
+              <div class="financial-card" style="padding: 24px;">
+                <h3 style="text-align:center; font-family:var(--font-family-heading); margin-bottom: 12px;">Pioneer Advertising</h3>
+                <h4 style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom: 20px;">Adjusted Trial Balance</h4>
+                <div class="comp-list" id="adjusted-tb-map-list">
+                  <div class="comp-item" data-flow="balance-sheet"><span>Cash</span><strong>$15,200 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Accounts receivable</span><strong>$200 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Supplies</span><strong>$1,000 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Prepaid insurance</span><strong>$550 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Equipment</span><strong>$5,000 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Accum. Depreciation—Equipment</span><strong>$40 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Notes payable</span><strong>$5,000 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Accounts payable</span><strong>$2,500 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Interest payable</span><strong>$50 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Unearned service revenue</span><strong>$800 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="balance-sheet"><span>Salaries and wages payable</span><strong>$1,200 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="equity-statement"><span>Owner's Capital (Investments)</span><strong>$10,000 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="equity-statement"><span>Owner's Drawings</span><strong>$500 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Service Revenue</span><strong>$10,600 [Credit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Salaries and wages expense</span><strong>$5,200 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Supplies expense</span><strong>$1,500 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Rent expense</span><strong>$900 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Insurance expense</span><strong>$50 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Interest expense</span><strong>$50 [Debit]</strong></div>
+                  <div class="comp-item" data-flow="income-statement"><span>Depreciation expense</span><strong>$40 [Debit]</strong></div>
+                </div>
+              </div>
+
+              <!-- Right side: Flow Target Panels -->
+              <div style="display:flex; flex-direction:column; gap:20px;">
+                <!-- 1. Income Statement Box -->
+                <div class="comp-category-box" id="flow-income-statement" style="border-style: solid;">
+                  <span class="cat-title"><i data-lucide="line-chart"></i> 1. To Income Statement</span>
+                  <small style="margin: 4px 0 8px 0; color:var(--text-secondary);">
+                    Revenues & expenses flow here to calculate Net Income.
+                  </small>
+                  <div class="drawer-formula" style="font-size:0.75rem; padding:8px;">
+                    Net Income = Revenues ($10,600) - Expenses ($7,740) = <strong>$2,860</strong>
+                  </div>
+                </div>
+
+                <!-- 2. Owner's Equity Statement Box -->
+                <div class="comp-category-box" id="flow-equity-statement" style="border-style: solid;">
+                  <span class="cat-title"><i data-lucide="user-check"></i> 2. To Owner's Equity Statement</span>
+                  <small style="margin: 4px 0 8px 0; color:var(--text-secondary);">
+                    Drawings & investments are combined with Net Income from step 1 to get ending capital.
+                  </small>
+                  <div class="drawer-formula" style="font-size:0.75rem; padding:8px;">
+                    Ending Capital = Beg. Capital ($0) + Net Income ($2,860) - Drawings ($500) = <strong>$12,360</strong>
+                  </div>
+                </div>
+
+                <!-- 3. Balance Sheet Box -->
+                <div class="comp-category-box" id="flow-balance-sheet" style="border-style: solid;">
+                  <span class="cat-title"><i data-lucide="file-text"></i> 3. To Balance Sheet</span>
+                  <small style="margin: 4px 0 8px 0; color:var(--text-secondary);">
+                    Assets, liabilities, and the ending capital balance from step 2 are listed here.
+                  </small>
+                  <div class="drawer-formula" style="font-size:0.75rem; padding:8px;">
+                    Assets ($21,910) = Liabilities ($9,550) + Ending Capital ($12,360)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Account Inspector -->
+    <aside class="detail-drawer" id="detail-drawer">
+      <div class="drawer-header">
+        <h3>Account Inspector</h3>
+        <button id="close-drawer" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="drawer-body" id="drawer-content">
+        <div class="empty-drawer-state">
+          <i data-lucide="info" class="large-icon"></i>
+          <p>Click on any line item in the financial statements to inspect its ledger properties, definitions, and equations.</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
